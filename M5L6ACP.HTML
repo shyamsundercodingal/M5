@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Form with Age Validation</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #74ebd5, #acb6e5);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .login-box {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+            width: 300px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #45a049;
+        }
+
+        p {
+            text-align: center;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-box">
+        <h2>Login Form</h2>
+        <input type="text" id="name" placeholder="Enter your name">
+        <input type="number" id="age" placeholder="Enter your age">
+        <button onclick="validateLogin()">Login</button>
+        <p id="message"></p>
+    </div>
+
+    <script>
+        async function validateLogin() {
+            const name = document.getElementById("name").value.trim();
+            const age = parseInt(document.getElementById("age").value);
+            const message = document.getElementById("message");
+
+            // Simulate an asynchronous check (like from a server)
+            await new Promise(resolve => setTimeout(resolve, 500));
+
+            if (name === "" || isNaN(age)) {
+                message.style.color = "red";
+                message.innerText = "Please enter both name and age!";
+            }
+            else if (age < 18) {
+                message.style.color = "red";
+                message.innerText = "Access denied! You must be 18 or older.";
+            }
+            else {
+                message.style.color = "green";
+                message.innerText = `Welcome, ${name}! Login successful.`;
+            }
+        }
+    </script>
+
+</body>
+
+</html>

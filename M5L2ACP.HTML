@@ -1,0 +1,51 @@
+<html>
+
+<body>
+
+    <script>
+
+        // Base class
+        class Vehicle {
+            constructor(brand, model) {
+                this.brand = brand;
+                this.model = model;
+            }
+
+            // Instance method
+            displayDetails() {
+                console.log(`Brand: ${this.brand}, Model: ${this.model}`);
+            }
+
+            // Static method
+            static companyInfo() {
+                console.log("All vehicles belong to XYZ Motors Pvt. Ltd.");
+            }
+        }
+
+        // Derived (child) class
+        class Car extends Vehicle {
+            constructor(brand, model, price) {
+                super(brand, model); // Calling parent class constructor
+                this.price = price;
+            }
+
+            // Additional method for the derived class
+            showCarDetails() {
+                // Accessing instance method from parent class
+                this.displayDetails();
+                console.log(`Price: ₹${this.price}`);
+            }
+        }
+
+        // Accessing the static method (without creating object)
+        Vehicle.companyInfo();
+
+        // Creating object of derived class
+        let myCar = new Car("Toyota", "Innova", 2500000);
+
+        // Accessing methods and displaying properties
+        myCar.showCarDetails();
+    </script>
+</body>
+
+</html>
